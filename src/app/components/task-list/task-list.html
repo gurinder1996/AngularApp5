@@ -1,0 +1,30 @@
+<!-- filter controls for the task list -->
+<div class="controls">
+
+<label>
+Filter:
+<select [(ngModel)]="filter" (ngModelChange)="applyFilter()">
+<option value="all">All</option>
+<option value="active">Active</option>
+<option value="completed">Completed</option>
+<option value="overdue">Overdue</option>
+</select>
+</label>
+
+<button (click)="clearCompleted()">Clear Completed</button>
+
+</div>
+
+<!-- loop through filtered tasks and render each one -->
+<!-- async pipe subscribes to the observable for us -->
+<div class="grid" *ngIf="filteredTasks$ | async as tasks">
+  <app-task-item
+    *ngFor="let task of tasks; trackBy: trackById"
+    [task]="task"
+    (toggle)="toggle($event)"
+    (remove)="remove($event)">
+  </app-task-item>
+
+  <!-- show message if no tasks match filter -->
+  <p class="empty" *ngIf="tasks.length === 0">No tasks to show.</p>
+</div>

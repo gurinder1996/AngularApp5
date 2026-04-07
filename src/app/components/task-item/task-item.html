@@ -1,0 +1,25 @@
+<!-- single task card with our custom directive and pipes -->
+<!-- fixed: directive attrs need to be ON the div not below it -->
+<div class="item"
+     appTaskStatus
+     [appTaskStatusCompleted]="task.completed"
+     [appTaskStatusPriority]="task.priority">
+
+  <!-- checkbox toggles completed, emits event up to parent -->
+  <label class="title">
+    <input type="checkbox" [checked]="task.completed" (change)="toggle.emit(task.id)" />
+    <span>{{ task.title }}</span>
+  </label>
+
+  <!-- due date uses our custom pipe, priority uses built-in titlecase -->
+  <div class="meta">
+    <small>{{ task.dueDate | dueDateLabel }}</small>
+    <small class="priority">• {{ task.priority | titlecase }}</small>
+    <button (click)="remove.emit(task.id)" class="danger">Remove</button>
+  </div>
+
+  <!-- only show description if it exists, truncate pipe cuts it down -->
+  <p class="desc" *ngIf="task.description">
+    {{ task.description | truncate:140 }}
+  </p>
+</div>

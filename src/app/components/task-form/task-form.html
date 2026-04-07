@@ -1,0 +1,18 @@
+<!-- task form - reactive form for adding new tasks -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+    <div class="row">
+      <input type="text" formControlName="title" placeholder="Task title" />
+      <select formControlName="priority">
+        <option value="Low">Low priority</option>
+        <option value="Medium">Medium priority</option>
+        <option value="High">High priority</option>
+      </select>
+    </div>
+    <div class="row">
+      <input type="date" formControlName="dueDate" />
+    </div>
+    <div class="row">
+      <textarea formControlName="description" rows="2" placeholder="Description (optional)"></textarea>
+    </div>
+    <button type="submit" [disabled]="form.invalid">Add Task</button>
+  </form>
